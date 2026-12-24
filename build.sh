@@ -8,6 +8,9 @@ cd "$SCRIPT_DIR"
 APP_NAME="Hi Pinger"
 APP_BUNDLE="${APP_NAME}.app"
 EXECUTABLE_PATH="${APP_BUNDLE}/Contents/MacOS/${APP_NAME}"
+APP_VERSION="${VERSION:-1.0.0}"
+BUILD_NUMBER="${BUILD_NUMBER:-1}"
+MIN_MACOS="${MIN_MACOS:-11.0}"
 
 if [ ! -f "main.swift" ]; then
     echo "❌ Error: main.swift ෆයිල් එක මේ folder එකේ ($SCRIPT_DIR) හමුවුණේ නැහැ."
@@ -38,7 +41,7 @@ swiftc -O main.swift -o "$EXECUTABLE_PATH"
 strip -x "$EXECUTABLE_PATH"
 
 echo "📝 Info.plist සකසමින්..."
-cat << 'EOF' > "${APP_BUNDLE}/Contents/Info.plist"
+cat << EOF > "${APP_BUNDLE}/Contents/Info.plist"
 <?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
 <plist version="1.0">
@@ -54,12 +57,16 @@ cat << 'EOF' > "${APP_BUNDLE}/Contents/Info.plist"
     <key>CFBundleIconFile</key>
     <string>AppIcon</string>
     <key>CFBundleVersion</key>
-    <string>1.0</string>
+    <string>${BUILD_NUMBER}</string>
     <key>CFBundleShortVersionString</key>
-    <string>1.0</string>
+    <string>${APP_VERSION}</string>
     <key>CFBundlePackageType</key>
     <string>APPL</string>
+    <key>LSMinimumSystemVersion</key>
+    <string>${MIN_MACOS}</string>
     <key>LSUIElement</key>
+    <true/>
+    <key>NSHighResolutionCapable</key>
     <true/>
     <key>NSAppTransportSecurity</key>
     <dict>
@@ -69,6 +76,9 @@ cat << 'EOF' > "${APP_BUNDLE}/Contents/Info.plist"
 </dict>
 </plist>
 EOF
+
+echo "✍️  App bundle sign කරමින්..."
+codesign --force --deep --sign - --identifier "com.local.hipinger" "$APP_BUNDLE"
 
 touch "$APP_BUNDLE"
 echo "✅ Build එක සාර්ථකයි! ${APP_BUNDLE} open කරමින්..."

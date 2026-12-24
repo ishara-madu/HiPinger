@@ -700,7 +700,7 @@ final class HiPingerStore {
         let ud = UserDefaults.standard
         let savedIP = ud.string(forKey: "routerIP") ?? "192.168.8.1"
         let savedUser = ud.string(forKey: "routerUser") ?? "admin"
-        let savedPass = ud.string(forKey: "routerPass") ?? "Isb2002@madu"
+        let savedPass = ud.string(forKey: "routerPass") ?? "admin"
         let savedHost = ud.string(forKey: "keepAliveHost") ?? "https://fast.com"
         let savedInterval = ud.double(forKey: "pingInterval")
         let savedMode = PingMode(rawValue: ud.string(forKey: "pingMode") ?? "HTTP") ?? .http
